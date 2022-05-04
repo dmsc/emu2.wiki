@@ -16,3 +16,6 @@ We have a basic "compatibility database" here:
 
 * QBASIC from DOS 5.0 and upwards: Works ok, no install required.
 
+### C Compilers
+
+* Microsoft C 6.0: Works ok based on an installed directory dump. The directory dump is portable.
