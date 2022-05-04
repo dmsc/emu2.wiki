@@ -37,11 +37,38 @@ export EMU2_DRIVE_D
 EMU2_PROGNAME="d:\\bin\\cl.exe" 
 export EMU2_PROGNAME
 emu2 "$EMU2_DRIVE_D/bin/cl.exe" "$@" -- \
+  PATH='D:\\BIN' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
+```
+* Turbo C 2.01: Works ok based on an installed directory dump. The configuration files need to be set to D:\ using the tcconfig.exe command. Template wrapper script for tcc, where ROOT is the Borland c directory, mapped to drive D:. Equivalent scripts can be created for strip, link, lib.
+```
+#!/bin/sh
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_PROGNAME="d:\\bin\tcc.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/tcc.exe" "$@" -- \
+  PATH='D:\\BIN' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
+```
+* Turbo C++ 1.0: Works ok based on an installed directory dump. The configuration files need to be set to D:\ using the taints.exe command. Template wrapper script for tcc, where ROOT is the Borland c directory, mapped to drive D:. Equivalent scripts can be created for strip, link, lib.
+```
+#!/bin/sh
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_PROGNAME="d:\\bin\tcc.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/tcc.exe" "$@" -- \
+  PATH='D:\\BIN' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
+```
+* Borland C++ 2.0: Works ok based on an installed directory dump. The configuration files need to be set to D:\ using the bcinst.exe command. Template wrapper script for bcc, where ROOT is the Borland c directory, mapped to drive D:. Equivalent scripts can be created for strip, link, lib.
+```
+#!/bin/sh
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_PROGNAME="d:\\bin\\bcc.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/bcc.exe" "$@" -- \
   PATH='D:\\BIN;D:\\BINB' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
 ```
-* Borland C++ 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
-* Turbo C 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
-* Turbo C++ 1.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
 * AZTEC C 5.2A: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:. Equivalent scripts can be created for ln, lib.
 ```
 #!/bin/sh
