@@ -18,7 +18,7 @@ We have a basic "compatibility database" here:
 
 ### C Compilers
 
-* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard.Template wrapper script for cl, where ROOT is the top aztec c directory, mapped to drive D:
+* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard. Template wrapper script for cl, where ROOT is the top aztec c directory, mapped to drive D:
 ```
 #!/bin/sh
 EMU2_DRIVE_D=$ROOT 
