@@ -18,7 +18,16 @@ We have a basic "compatibility database" here:
 
 ### C Compilers
 
-* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard.
+* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard.Template wrapper script for cl, where ROOT is the top aztec c directory, mapped to drive D:
+```
+#!/bin/sh
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_PROGNAME="d:\\bin\\cl.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/cl.exe" "$@" -- \
+  PATH='D:\\BIN;D:\\BINB' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
+```
 * Microsoft C 1.04: Works ok based on an installed directory dump. The directory dump is portable. 
 * Borland C++ 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
 * Turbo C 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
@@ -36,7 +45,7 @@ EMU2_DRIVE_E="$TMPDIR/AZTEC"
 export EMU2_DRIVE_E
 EMU2_PROGNAME="d:\\bin\\cc.exe" 
 export EMU2_PROGNAME
-emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+emu2 "$EMU2_DRIVE_D/bin/cc.exe" "$@" -- \
   PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
   CCTEMP="E:\\TEMP\\"
 ```
@@ -53,7 +62,7 @@ EMU2_DRIVE_E="$TMPDIR/AZTEC"
 export EMU2_DRIVE_E
 EMU2_PROGNAME="d:\\bin\\cc.exe" 
 export EMU2_PROGNAME
-emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+emu2 "$EMU2_DRIVE_D/bin/cc.exe" "$@" -- \
   PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
   CCTEMP="E:\\TEMP\\"
 ```
