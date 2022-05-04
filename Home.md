@@ -18,4 +18,30 @@ We have a basic "compatibility database" here:
 
 ### C Compilers
 
-* Microsoft C 6.0: Works ok based on an installed directory dump. The directory dump is portable.
+* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard.
+* Microsoft C 1.04: Works ok based on an installed directory dump. The directory dump is portable. 
+* Borland C++ 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
+* Turbo C 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
+* Turbo C++ 1.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
+* AZTEC C 5.2A: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:
+```
+#!/bin/sh
+if [ -z "$TMPDIR" ]; then
+    TMPDIR="/tmp/emu2-`id -u`"
+fi
+mkdir -p "$TMPDIR/AZTEC/TEMP"
+EMU2_DRIVE_D=$ROOT EMU2_DRIVE_E="$TMPDIR/AZTEC" EMU2_PROGNAME="d:\\bin\\cc.exe" emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+  PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
+  CCTEMP="E:\\TEMP\\"
+```
+* AZTEC C 4.2B: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:
+```
+#!/bin/sh
+if [ -z "$TMPDIR" ]; then
+    TMPDIR="/tmp/emu2-`id -u`"
+fi
+mkdir -p "$TMPDIR/AZTEC/TEMP"
+EMU2_DRIVE_D=$ROOT EMU2_DRIVE_E="$TMPDIR/AZTEC" EMU2_PROGNAME="d:\\bin\\cc.exe" emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+  PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
+  CCTEMP="E:\\TEMP\\"
+```
