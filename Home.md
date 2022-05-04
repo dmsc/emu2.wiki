@@ -30,7 +30,13 @@ if [ -z "$TMPDIR" ]; then
     TMPDIR="/tmp/emu2-`id -u`"
 fi
 mkdir -p "$TMPDIR/AZTEC/TEMP"
-EMU2_DRIVE_D=$ROOT EMU2_DRIVE_E="$TMPDIR/AZTEC" EMU2_PROGNAME="d:\\bin\\cc.exe" emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_DRIVE_E="$TMPDIR/AZTEC" 
+export EMU2_DRIVE_E
+EMU2_PROGNAME="d:\\bin\\cc.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
   PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
   CCTEMP="E:\\TEMP\\"
 ```
@@ -41,7 +47,13 @@ if [ -z "$TMPDIR" ]; then
     TMPDIR="/tmp/emu2-`id -u`"
 fi
 mkdir -p "$TMPDIR/AZTEC/TEMP"
-EMU2_DRIVE_D=$ROOT EMU2_DRIVE_E="$TMPDIR/AZTEC" EMU2_PROGNAME="d:\\bin\\cc.exe" emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_DRIVE_E="$TMPDIR/AZTEC" 
+export EMU2_DRIVE_E
+EMU2_PROGNAME="d:\\bin\\cc.exe" 
+export EMU2_PROGNAME
+emu2 "$EMU2_DRIVE_D/bin/$prog" "$@" -- \
   PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
   CCTEMP="E:\\TEMP\\"
 ```
