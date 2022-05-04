@@ -18,7 +18,18 @@ We have a basic "compatibility database" here:
 
 ### C Compilers
 
-* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard. Template wrapper script for cl, where ROOT is the top aztec c directory, mapped to drive D:
+* Microsoft C 1.04: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for mc1, where ROOT is the Microsoft c directory, mapped to drive D:. Equivalent scripts can be created for mc2, link, lib.
+```
+#!/bin/sh
+EMU2_DRIVE_D=$ROOT 
+export EMU2_DRIVE_D
+EMU2_PROGNAME="d:\\bin\\mc1.exe" 
+export EMU2_PROGNAME
+EMU2_APPEND=D:\\
+export EMU2_APPEND
+emu2 "$EMU2_DRIVE_D/bin/mc1.exe" "$@" 
+```
+* Microsoft C 6.00: Works ok based on an installed directory dump. The directory dump is portable. A little caveat, the command cl /help does not react properly to keyboard. Template wrapper script for cl, where ROOT is the Microsoft c directory, mapped to drive D:. Equivalent scripts can be created for ilink, link, lib.
 ```
 #!/bin/sh
 EMU2_DRIVE_D=$ROOT 
@@ -28,11 +39,10 @@ export EMU2_PROGNAME
 emu2 "$EMU2_DRIVE_D/bin/cl.exe" "$@" -- \
   PATH='D:\\BIN;D:\\BINB' LIB=D:\\LIB INCLUDE=D:\\INCLUDE
 ```
-* Microsoft C 1.04: Works ok based on an installed directory dump. The directory dump is portable. 
 * Borland C++ 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
 * Turbo C 2.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
 * Turbo C++ 1.0: Works ok based on an installed directory dump. The configuration files need to be set to C:\<ROOT>.
-* AZTEC C 5.2A: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:
+* AZTEC C 5.2A: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:. Equivalent scripts can be created for ln, lib.
 ```
 #!/bin/sh
 if [ -z "$TMPDIR" ]; then
@@ -49,7 +59,7 @@ emu2 "$EMU2_DRIVE_D/bin/cc.exe" "$@" -- \
   PATH=D:\\BIN CLIB=D:\\LIB\\ INCLUDE=D:\\INCLUDE \
   CCTEMP="E:\\TEMP\\"
 ```
-* AZTEC C 4.2B: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:
+* AZTEC C 4.2B: Works ok based on an installed directory dump. The directory dump is portable. Template wrapper script for cc, where ROOT is the top aztec c directory, mapped to drive D:. Equivalent scripts can be created for ln, lib.
 ```
 #!/bin/sh
 if [ -z "$TMPDIR" ]; then
