@@ -19,6 +19,8 @@ export EMU2_PROGNAME
 emu2 "$EMU2_DRIVE_D/bin/tpc.exe" "$@" -- PATH='D:\\BIN' 
 ```
 * Turbo Pascal 7.0: simpler install, as the bug in the installer was fixed, mostly works but the IDE keeps raising "memory errors". Command line compiler works, for example to compile "TVDEMO.EXE", use `EMU2_CWD='C:\TP\EXAMPLES\TVDEMO' emu2 tp/bin/tpc.exe tvdemo.pas /b`. Below is a template wrapper script for tic, where ROOT is the turbo pascal directory, mapped to drive D:. 
+<details>
+<summary>Wrapper Script<summary>
 ```
 #!/bin/sh
 EMU2_DRIVE_D=$ROOT 
@@ -27,7 +29,7 @@ EMU2_PROGNAME="d:\\bin\tpc.exe"
 export EMU2_PROGNAME
 emu2 "$EMU2_DRIVE_D/bin/tpc.exe" "$@" -- PATH='D:\\BIN' 
 ```
-
+</details>
 ### Quick Basic / GW Basic
 
 * QBASIC 1.0/1.1 from DOS 5.0 and upwards: Works ok, no install required.
